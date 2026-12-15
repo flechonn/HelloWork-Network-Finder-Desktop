@@ -1,0 +1,39 @@
+{
+  "manifest_version": 2,
+  "name": "HelloWork Network Finder",
+  "version": "0.2.0",
+  "description": "Affiche les contacts de votre réseau qui travaillent dans l'entreprise d'une offre HelloWork.",
+  "icons": {
+    "48": "icons/icon-48.svg"
+  },
+  "permissions": [
+    "*://*.hellowork.com/*",
+    "*://*.welcometothejungle.com/*",
+    "*://*.francetravail.fr/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.hellowork.com/*",
+        "*://*.welcometothejungle.com/*",
+        "*://*.francetravail.fr/*"
+      ],
+      "js": [
+        "network-finder-core.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    "Connections.csv"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "hellowork-network-finder@example.local"
+    }
+  }
+}
